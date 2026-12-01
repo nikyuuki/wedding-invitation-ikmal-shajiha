@@ -1,0 +1,395 @@
+:root {
+  color-scheme: light;
+  --burgundy: #580e06;
+  --wine: #6a2426;
+  --cream: #f3ebdb;
+  --lace: #d9ceb8;
+  --line: rgba(106, 36, 38, .35);
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--wine);
+  background: var(--burgundy);
+  font-family: "Libre Bodoni", Georgia, serif;
+}
+a { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #e0a84a; outline-offset: 4px; }
+.page { padding: 28px 14px 60px; }
+
+/* Invitation poster: the lace oval and flower follow the reference card. */
+.poster {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 600px);
+  aspect-ratio: 1240 / 1748;
+  margin: 0 auto;
+  overflow: clip;
+  background: var(--burgundy) url("/assets/lace-frame.webp") center / 108% 100% no-repeat;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+.poster-text {
+  position: relative;
+  z-index: 1;
+  padding: 14cqw 11cqw 46cqw;
+  color: var(--wine);
+  text-align: center;
+}
+.bismillah {
+  margin: 0;
+  font: 700 clamp(30px, 9cqw, 56px) / 1.5 "Aref Ruqaa", serif;
+}
+.lead { margin: 2.5cqw 0 0; font-size: clamp(11px, 2.9cqw, 18px); line-height: 1.5; }
+.parents { margin: 4cqw 0 0; font-size: clamp(12px, 3.1cqw, 19px); font-weight: 700; line-height: 1.2; }
+.parents span { display: block; }
+.parents .amp { font-weight: 400; }
+.names {
+  margin: 7cqw -8cqw 0;
+  color: var(--wine);
+  font: 400 clamp(36px, 11.5cqw, 74px) / 1.1 "Pinyon Script", cursive;
+  white-space: nowrap;
+}
+.date { margin: 3cqw 0 0; font-size: clamp(15px, 3.6cqw, 23px); }
+.time { margin: 1.5cqw 0 0; font-size: clamp(11px, 2.1cqw, 14px); font-weight: 700; }
+.contact-row {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  column-gap: 3cqw;
+  margin-top: 5cqw;
+  text-align: left;
+}
+.venue-block {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.6cqw;
+  padding-right: 3.5cqw;
+  border-right: 2px solid var(--wine);
+}
+.pin { width: 3.4cqw; min-width: 12px; margin-top: .4cqw; color: #7a3d12; }
+.contact-row strong { font-size: clamp(12px, 3.2cqw, 20px); line-height: 1.3; }
+.contact-row address, .contact-block a {
+  display: block;
+  margin-top: .8cqw;
+  color: var(--wine);
+  font-size: clamp(10px, 2.4cqw, 15px);
+  font-style: normal;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.contact-row .icon { width: .9em; margin-left: .2em; vertical-align: -.08em; }
+@container (max-width: 440px) {
+  .contact-row { grid-template-columns: 1fr; row-gap: 3cqw; justify-items: center; }
+  .venue-block { padding: 0 0 3cqw; border-right: 0; border-bottom: 2px solid var(--wine); }
+  .contact-block { text-align: center; }
+}
+
+/* Monochrome floral cover page */
+.welcome-page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: 24px 12px;
+  background: #f6f2ec;
+}
+.welcome-poster {
+  width: min(100%, 520px);
+  aspect-ratio: 1055 / 1491;
+  background: #f6f2ec url("/assets/bg.png") center / 100% 100% no-repeat;
+  box-shadow: 0 16px 45px rgba(40, 35, 29, .12);
+}
+@media (max-width: 600px) {
+  .welcome-page { display: block; padding: 0; }
+  .welcome-poster {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    aspect-ratio: auto;
+    overflow: hidden;
+    background: #f6f2ec url("/assets/bg.webp") center top / 600px auto repeat;
+    box-shadow: none;
+  }
+  .welcome-poster::before, .welcome-poster::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: url("/assets/bg.png") no-repeat;
+    background-size: 100% auto;
+  }
+  .welcome-poster::before { top: 0; background-position: top center; }
+  .welcome-poster::after { bottom: 0; background-position: bottom center; }
+  .welcome-poster .welcome-content {
+    position: relative;
+    z-index: 1;
+    padding: 22% 11% 20%;
+  }
+  .welcome-poster .welcome-bismillah { font-size: 30px; }
+  .welcome-poster .welcome-names { font-size: clamp(52px, 17vw, 72px); }
+}
+.welcome-content {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8% 12% 9%;
+  color: #24211f;
+  text-align: center;
+}
+.welcome-bismillah {
+  margin: 0;
+  font: 700 clamp(28px, 7cqw, 38px) / 1.4 "Aref Ruqaa", serif;
+}
+.welcome-kicker {
+  margin: 0;
+  font-size: clamp(10px, 2.25cqw, 13px);
+  letter-spacing: .24em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+.welcome-divider {
+  display: grid;
+  width: 58%;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  color: #24211f;
+}
+.welcome-divider::before, .welcome-divider::after { content: ""; height: 1px; background: currentColor; }
+.welcome-divider span { font-size: clamp(14px, 3cqw, 18px); line-height: 1; }
+.welcome-names {
+  margin: 0;
+  color: #24211f;
+  font: 400 clamp(56px, 15cqw, 82px) / .78 "Pinyon Script", cursive;
+}
+.welcome-names > span { display: block; }
+.welcome-names .welcome-ampersand { margin: 3px 0 7px; font: 400 .62em / 1 "Libre Bodoni", Georgia, serif; }
+.welcome-date {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: center;
+  text-transform: uppercase;
+}
+.welcome-day, .welcome-time {
+  font-size: clamp(9px, 2.2cqw, 12px);
+  font-weight: 600;
+  letter-spacing: .15em;
+  line-height: 1.6;
+}
+.welcome-date-main {
+  display: grid;
+  gap: 2px;
+  padding: 0 8px;
+  border-right: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+}
+.welcome-date-main strong { font-size: clamp(38px, 9cqw, 50px); font-weight: 400; line-height: 1; }
+.welcome-date-main span { font-size: clamp(8px, 1.8cqw, 10px); letter-spacing: .14em; }
+.welcome-venue {
+  margin: 0;
+  font-size: clamp(10px, 2.4cqw, 13px);
+  font-weight: 600;
+  letter-spacing: .17em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+.welcome-cta {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border: 3px double #f6f2ec;
+  background: #24211f;
+  box-shadow: 0 0 0 2px #24211f;
+  color: #f6f2ec;
+  font-size: clamp(10px, 2.2cqw, 12px);
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background .2s ease, transform .2s ease;
+}
+.welcome-cta:hover { transform: translateY(-2px); background: #45403b; }
+.welcome-cta svg { width: 19px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.welcome-arrow { font-size: 1.8em; font-weight: 400; line-height: .7; }
+
+/* Sections below the poster */
+.scroll-hint {
+  margin: 30px 0 0;
+  color: var(--lace);
+  font-size: .7rem;
+  letter-spacing: .16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.scroll-hint span { display: block; margin-top: 6px; font-size: 1.2rem; }
+.panel {
+  position: relative;
+  width: min(100%, 600px);
+  margin: 34px auto 0;
+  padding: 82px clamp(24px, 8vw, 60px);
+  overflow: hidden;
+  background: var(--cream);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+  text-align: center;
+}
+.panel::before, .panel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: url("/assets/lace-trim.webp") top center / auto 100% repeat-x;
+  pointer-events: none;
+}
+.panel::before { top: 0; }
+.panel::after { bottom: 0; transform: scaleY(-1); }
+.panel .eyebrow { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+.panel h2 { margin: 10px 0 14px; font: 400 clamp(2.5rem, 10vw, 3.6rem) / 1.1 "Pinyon Script", cursive; }
+.panel h3 { margin: 0 0 18px; font-size: 1rem; font-weight: 700; }
+.panel-intro, .small-note { margin: 0; font-size: .92rem; line-height: 1.7; }
+.small-note { margin-top: 12px; font-size: .78rem; }
+.event-date { display: grid; gap: 4px; margin: 26px 0 12px; }
+.event-date span { font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.event-date strong { font-size: 5.2rem; font-weight: 400; line-height: 1.05; }
+.event-time { margin: 0; font-weight: 700; }
+.divider { width: 56px; height: 1px; margin: 30px auto; background: var(--wine); opacity: .5; }
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.countdown div { min-width: 0; padding: 14px 3px; border: 1px solid var(--line); }
+.countdown strong { display: block; font-size: clamp(1.3rem, 5.5vw, 2rem); font-weight: 600; }
+.countdown span { font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; }
+.calendar { width: 100%; margin: 22px 0 28px; border-collapse: collapse; table-layout: fixed; }
+.calendar caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.calendar th { padding-bottom: 8px; font-size: .72rem; font-weight: 700; }
+.calendar td { height: 44px; font-size: .9rem; }
+.calendar-date {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--cream);
+  font-weight: 700;
+}
+.location-name { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.location-address { margin: 6px 0 24px; font-size: .9rem; line-height: 1.6; }
+.map { width: 100%; height: 260px; border: 1px solid var(--line); background: var(--lace); }
+.action-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.action-button {
+  display: inline-block;
+  padding: 13px 20px;
+  border: 1px solid var(--wine);
+  background: var(--wine);
+  color: var(--cream);
+  cursor: pointer;
+  font: 700 .72rem "Libre Bodoni", serif;
+  letter-spacing: .1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.action-button:hover { background: var(--burgundy); }
+.action-button:disabled { cursor: not-allowed; opacity: .5; }
+.action-button-outline { background: transparent; color: var(--wine); }
+.action-button-outline:hover { background: var(--wine); color: var(--cream); }
+.guestbook-form { display: grid; gap: 10px; margin-top: 26px; text-align: left; }
+.guestbook-form label { font-size: .78rem; font-weight: 700; }
+.guestbook-form input, .guestbook-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #fbf7ee;
+  color: #3b1618;
+  font: 1rem "Libre Bodoni", serif;
+}
+.guestbook-form textarea { resize: vertical; }
+.guestbook-form button { justify-self: start; margin-top: 8px; }
+.wishes { display: grid; gap: 12px; margin-top: 18px; text-align: left; }
+.wish { padding: 16px 18px; border-left: 3px solid var(--wine); background: rgba(106, 36, 38, .07); overflow-wrap: anywhere; }
+.wish p { margin: 8px 0 0; font-size: .9rem; line-height: 1.6; white-space: pre-wrap; }
+.back-button {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
+  padding: 8px;
+  color: var(--cream);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.back-button:hover { color: var(--lace); }
+@media (max-width: 480px) {
+  .page { padding: 16px 10px 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+.invitation-page {
+  --burgundy: #f6f2ec;
+  --wine: #24211f;
+  --cream: #f6f2ec;
+  --lace: #e7e2da;
+  --line: rgba(36, 33, 31, .3);
+  padding: 0 0 32px;
+  min-height: 100vh;
+  background: #f6f2ec url("/assets/bg.webp") center top / 600px auto repeat;
+  color: #24211f;
+}
+.invitation-page a:focus-visible, .invitation-page button:focus-visible,
+.invitation-page input:focus-visible, .invitation-page textarea:focus-visible {
+  outline-color: #24211f;
+}
+.invitation-page .poster {
+  aspect-ratio: 1055 / 1491;
+  background: url("/assets/bg.png") center / 100% 100% no-repeat;
+  box-shadow: none;
+}
+.invitation-page .poster-text {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12cqw 11cqw 14cqw;
+}
+.invitation-page .panel {
+  margin: 0 auto;
+  padding: 56px clamp(24px, 8vw, 60px);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.invitation-page .panel::before, .invitation-page .panel::after { display: none; }
+.invitation-page .panel .map { background: var(--lace); filter: grayscale(1); }
+.invitation-page .guestbook-form input, .invitation-page .guestbook-form textarea {
+  background: rgba(255, 255, 255, .6);
+  color: var(--wine);
+}
+.invitation-page .wish { background: rgba(36, 33, 31, .06); }
+.invitation-page .action-button:hover { background: #45403b; color: #fff; }
+.invitation-page .back-button { color: var(--wine); }
+.invitation-page .back-button:hover { color: #000; }
+.invitation-page .back-button { margin-top: 0; padding: 20px 8px; }
+.scroll-reveal-ready {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
+}
+.scroll-reveal-ready.is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-reveal-ready { opacity: 1; transform: none; transition: none; }
+}
